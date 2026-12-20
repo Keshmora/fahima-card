@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Christmas Card for Fahima</title>
+<meta name="claude:search" content="An animated Christmas and New Year greeting card with a tap-to-open envelope and a long, heartfelt letter wishing the reader and her family joy, a bright future and a happy wedding. Deep red and gold with falling snow. Also called an e-card or digital greeting card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Lora:ital@0;1&display=swap">
+<style>
+:root{--red:#7a1224;--deep:#4a0a15;--gold:#d9b25f;--cream:#fbf5e8;--ink:#3a2420}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:'Lora',Georgia,serif;color:var(--ink);background:radial-gradient(circle at 50% 0%,#a01a33 0%,var(--red) 40%,var(--deep) 100%) fixed;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.flake{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<style>
+#cover{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px;transition:opacity .6s,transform .6s}
+#cover.gone{opacity:0;transform:scale(.95);pointer-events:none;position:absolute;inset:0}
+.kicker{color:var(--gold);letter-spacing:.35em;font-size:.8rem;text-transform:uppercase;margin-bottom:14px}
+.big{font-family:'Great Vibes',cursive;color:#fff;font-size:clamp(3rem,13vw,5.5rem);line-height:1.05}
+.sub{color:#f0dfc0;font-style:italic;margin:14px 0 34px;font-size:1.05rem}
+.env{width:min(300px,78vw);aspect-ratio:3/2;background:linear-gradient(#f4e6c9,#e9d3a6);border-radius:6px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.45);border:0;cursor:pointer;padding:0}
+.env::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,50% 58%,100% 0);background:linear-gradient(#e2c88f,#d6b878);border-radius:6px 6px 0 0}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c2243f,#7a1224);color:var(--gold);display:grid;place-items:center;font-family:'Great Vibes',cursive;font-size:2rem;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.tap{margin-top:22px;color:var(--gold);letter-spacing:.2em;font-size:.8rem;text-transform:uppercase;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+</style>
+<section id="cover">
+  <p class="kicker">Merry Christmas</p>
+  <h1 class="big">For Fahima</h1>
+  <p class="sub">a card with a few wishes inside</p>
+  <button class="env" id="open" aria-label="Open the card"><span class="seal">F</span></button>
+  <p class="tap">Tap the envelope to open</p>
+</section>
+
+<style>
+#card{position:relative;z-index:1;display:none;padding:28px 16px 60px}
+#card.show{display:block;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.paper{max-width:680px;margin:0 auto;background:var(--cream);border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid var(--gold);overflow:hidden}
+.hero{background:linear-gradient(160deg,#8d1628,#5c0d1b);text-align:center;padding:44px 24px 38px;position:relative;border-bottom:4px solid var(--gold)}
+.hero .kicker{margin-bottom:8px}
+.hero h2{font-family:'Great Vibes',cursive;font-weight:400;color:#fff;font-size:clamp(2.6rem,10vw,4rem);line-height:1.1}
+.tree{display:block;margin:10px auto 0;width:72px;height:auto}
+.hero .yr{color:#f0dfc0;font-style:italic;margin-top:10px}
+.letter{padding:36px clamp(22px,6vw,56px) 40px}
+.letter p{font-size:1.07rem;line-height:1.85;margin-bottom:1.15em}
+.letter .to{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--red);margin-bottom:.9em}
+.letter h3{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:var(--red);font-size:1.2rem;margin:1.6em 0 .5em;display:flex;align-items:center;gap:12px}
+.letter h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sign{text-align:right;margin-top:1.8em}
+.sign .l{font-style:italic}
+.sign .n{font-family:'Great Vibes',cursive;font-size:2.6rem;color:var(--red);line-height:1.1}
+.foot{background:var(--deep);color:var(--gold);text-align:center;padding:18px;letter-spacing:.25em;font-size:.75rem;text-transform:uppercase}
+</style>
+<main id="card">
+  <article class="paper">
+    <header class="hero">
+      <p class="kicker">Merry Christmas &amp; a Happy New Year</p>
+      <h2>Season's Greetings</h2>
+      <svg class="tree" viewBox="0 0 80 100" aria-hidden="true"><polygon points="40,6 60,38 50,38 68,64 54,64 74,88 6,88 26,64 12,64 30,38 20,38" fill="#2f7a4a"/><rect x="35" y="88" width="10" height="10" fill="#7a4a2a"/><polygon points="40,0 42.5,6 49,6 44,10 46,16 40,12 34,16 36,10 31,6 37.5,6" fill="#d9b25f"/><circle cx="32" cy="50" r="3" fill="#d9b25f"/><circle cx="48" cy="46" r="3" fill="#c2243f"/><circle cx="40" cy="72" r="3" fill="#d9b25f"/><circle cx="54" cy="78" r="3" fill="#c2243f"/><circle cx="26" cy="78" r="3" fill="#c2243f"/></svg>
+      <p class="yr">2026 &middot; 2027</p>
+    </header>
+    <section class="letter">
+      <p class="to">Dear Fahima,</p>
+      <p>Christmas has a way of making us stop and think about the people who matter to us, and you were one of the first who came to my mind. So I wanted to send you something a little different, and I hope you enjoyed finding your way to it.</p>
+
+      <h3>For you and your family</h3>
+      <p>Merry Christmas to you and to your whole family. I hope your home is full of warmth, good food, laughter and the comfort of being together. May this season bring every one of you good health, peace of mind and the kind of happiness that lasts long after the decorations come down.</p>
+
+      <h3>For the year ahead</h3>
+      <p>As this year ends and a new one begins, I wish you a very Happy New Year. May 2027 bring you new opportunities, good news you've been hoping for, and the strength to take on whatever comes with confidence. You have a kind heart and a lot to be proud of, and I truly believe a bright future is waiting for you. May every dream you are working towards come true, one step at a time.</p>
+
+      <h3>For your wedding</h3>
+      <p>Most of all, congratulations on your upcoming wedding! This is one of the happiest chapters of your life, and I am so glad for you. I wish you and your partner a lifetime of love, trust and laughter, and a home that is always full of kindness. May the days leading up to the wedding be calm and joyful, the day itself be everything you've imagined, and the years after be even better.</p>
+
+      <p>Wishing you peace, prosperity and every good thing in the days ahead. And when the big day comes, I'll be cheering for you from wherever I am.</p>
+
+      <div class="sign">
+        <p class="l">With love and warmest wishes,</p>
+        <p class="n">Alok K</p>
+      </div>
+    </section>
+    <footer class="foot">Merry Christmas &middot; Happy New Year</footer>
+  </article>
+</main>
+
+<script>
+(function(){
+  var s=document.getElementById('snow');
+  for(var i=0;i<38;i++){
+    var f=document.createElement('i');f.className='flake';
+    var z=2+Math.random()*4;
+    f.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(8+Math.random()*10)+'s;animation-delay:-'+Math.random()*14+'s;opacity:'+(.4+Math.random()*.5);
+    s.appendChild(f);
+  }
+  var c=document.getElementById('cover'),k=document.getElementById('card');
+  document.getElementById('open').addEventListener('click',function(){
+    c.classList.add('gone');
+    setTimeout(function(){c.style.display='none';k.classList.add('show');window.scrollTo(0,0);},450);
+  });
+})();
+</script>
+</body>
+</html>
